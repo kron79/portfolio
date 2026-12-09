@@ -3,48 +3,114 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>[Your name] – UX &amp; Frontend Engineer</title>
+  <title>Kron – UX &amp; Frontend Engineer</title>
+  <meta name="description" content="UX and frontend engineer. Design systems, accessibility, React and TypeScript.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=DM+Mono:wght@400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    :root { --bg:#f6f1e9; --text:#16140f; --link:#7a5d17; --line:#c9a24a; }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg:#16140f; --text:#f6f1e9; --link:#d9b45f; --line:#c9a24a; }
-    }
+    :root { color-scheme: dark; --bg:#141310; --text:#f3eee6; --muted:#b9b2a5;
+        --accent:#d9b45f; --line:rgba(243,238,230,.14); }
+    * { box-sizing:border-box; }
     body { margin:0; background:var(--bg); color:var(--text);
-           font-family:"DM Sans",system-ui,sans-serif; line-height:1.6; }
-    main { max-width:42rem; margin:0 auto; padding:4rem 1.5rem; }
-    h1, h2 { font-family:"Cormorant Garamond",Georgia,serif; line-height:1.15; }
-    h1 { font-size:2.75rem; margin:0 0 .5rem; }
-    h2 { font-size:1.6rem; margin:3rem 0 .75rem;
-         border-top:1px solid var(--line); padding-top:1rem; }
-    .tagline { font-size:1.15rem; margin:0; }
-    a { color:var(--link); }
-    a:focus-visible { outline:3px solid var(--text); outline-offset:3px; }
+           font-family:"DM Sans",system-ui,sans-serif; font-size:1.0625rem; line-height:1.6; }
+    .skip { position:absolute; left:-999px; top:0; background:var(--accent);
+            color:#141310; padding:.75rem 1rem; z-index:10; }
+    .skip:focus { left:0; }
+    .frame { max-width:80rem; margin:0 auto;
+             border-left:1px solid var(--line); border-right:1px solid var(--line);
+             background-image:repeating-linear-gradient(to right, transparent 0,
+               transparent calc(25% - 1px), var(--line) calc(25% - 1px), var(--line) 25%); }
+    section { padding:clamp(3rem,8vw,6rem) clamp(1.25rem,5vw,4rem); border-top:1px solid var(--line); }
+    section:first-child { border-top:0; }
+    .grid { display:grid; gap:3rem; }
+    @media (min-width:56rem) { .grid { grid-template-columns:1.1fr .9fr; gap:4rem; } }
+    h1, h2, h3 { margin:0; }
+    .label, .eyebrow, .cap, .idx, .role { font-family:"DM Mono",ui-monospace,monospace; text-transform:uppercase; }
+    .label { display:block; letter-spacing:.35em; font-size:.85rem; color:var(--muted); }
+    .giant { display:block; font-family:"Cormorant Garamond",Georgia,serif; font-weight:600;
+             font-size:clamp(4rem,15vw,10rem); line-height:.95; letter-spacing:-.02em; margin-top:1rem; }
+    .role { color:var(--accent); letter-spacing:.12em; font-size:clamp(1.1rem,2.4vw,1.5rem); margin:0 0 1.5rem; }
+    .lede { font-size:clamp(1.15rem,2.2vw,1.5rem); color:var(--muted); margin:0; max-width:34rem; }
+    .eyebrow { display:flex; align-items:center; gap:1rem; font-size:.85rem; font-weight:400;
+               letter-spacing:.3em; color:var(--muted); margin-bottom:2rem; }
+    .eyebrow::before { content:""; width:2.5rem; height:1px; background:var(--muted); }
+    .stats { list-style:none; margin:0; padding:0; display:grid; gap:2.5rem; }
+    .num { display:block; font-size:clamp(3rem,7vw,5rem); font-weight:500; line-height:1; letter-spacing:-.03em; }
+    .cap { display:block; margin-top:.5rem; letter-spacing:.15em; font-size:.8rem; color:var(--muted); }
+    .work { list-style:none; margin:0; padding:0; }
+    .work li { display:grid; grid-template-columns:4rem 1fr; gap:1rem; padding:1.5rem 0; border-top:1px solid var(--line); }
+    .idx { color:var(--accent); }
+    .work h3 { font-size:1.5rem; font-weight:500; margin-bottom:.25rem; }
+    .work p { margin:0; color:var(--muted); }
+    .statements { list-style:none; margin:0; padding:0; display:grid; gap:1.5rem; }
+    .statements li { font-size:clamp(1.4rem,3.2vw,2.25rem); line-height:1.25; max-width:40rem; }
+    .contact { display:flex; flex-wrap:wrap; gap:1rem 2rem; font-size:1.25rem; }
+    a { color:var(--accent); text-underline-offset:.25em; }
+    a:focus-visible { outline:3px solid var(--text); outline-offset:4px; }
   </style>
 </head>
 <body>
-  <main>
-    <h1>[Your name]</h1>
-    <p class="tagline">UX &amp; Frontend Engineer. Design systems, accessibility, React and TypeScript.</p>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="frame">
+    <main id="main">
 
-    <h2>About</h2>
-    <p>[Two or three sentences: 14 years building and designing software, what you care about, what you’re looking for next.]</p>
+      <section>
+        <div class="grid">
+          <h1>
+            <span class="label">Design systems for</span>
+            <span class="giant">Everyone</span>
+          </h1>
+          <div>
+            <p class="role">Kron – UX &amp; Frontend Engineer</p>
+            <p class="lede">[Two sentences: 14 years building product software, design systems, accessibility and React/TypeScript. What you’re looking for next.]</p>
+          </div>
+        </div>
+      </section>
 
-    <h2>Selected work</h2>
-    <ul>
-      <li><strong>[Project 1 title]</strong> – [one line on the problem and what you made]</li>
-      <li><strong>[Project 2 title]</strong> – [one line]</li>
-    </ul>
+      <section>
+        <div class="grid">
+          <div>
+            <h2 class="eyebrow">About</h2>
+            <p>[A short paragraph about your background: where you’ve worked, what you’ve built, what you care about.]</p>
+            <p>[A second paragraph about how you work with designers, developers and product teams.]</p>
+          </div>
+          <ul class="stats">
+            <li><span class="num">14+</span><span class="cap">Years in product software</span></li>
+            <li><span class="num">[N]</span><span class="cap">[Something real, e.g. components built]</span></li>
+            <li><span class="num">[N]</span><span class="cap">[Another real number]</span></li>
+          </ul>
+        </div>
+      </section>
 
-    <h2>Contact</h2>
-    <p>
-      <a href="mailto:[your email]">[your email]</a> ·
-      <a href="[your LinkedIn URL]">LinkedIn</a> ·
-      <a href="https://github.com/[your username]">GitHub</a> ·
-      <a href="cv.pdf">CV (PDF)</a>
-    </p>
-  </main>
+      <section>
+        <h2 class="eyebrow">Selected work</h2>
+        <ol class="work">
+          <li><span class="idx">01</span><div><h3>[Project title]</h3><p>[One line: the problem and what you made.]</p></div></li>
+          <li><span class="idx">02</span><div><h3>[Project title]</h3><p>[One line.]</p></div></li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 class="eyebrow">How I work</h2>
+        <ul class="statements">
+          <li>Design systems should make the accessible choice the easy one.</li>
+          <li>A component isn’t finished until it works with a keyboard and a screen reader.</li>
+          <li>Design and code are one conversation, not a handoff.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="eyebrow">Contact</h2>
+        <p class="contact">
+          <a href="mailto:[your email]">[your email]</a>
+          <a href="[your LinkedIn URL]">LinkedIn</a>
+          <a href="https://github.com/Kron79">GitHub</a>
+          <a href="cv.pdf">CV (PDF)</a>
+        </p>
+      </section>
+
+    </main>
+  </div>
 </body>
-</html> 
+</html>
